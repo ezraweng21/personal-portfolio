@@ -52,20 +52,24 @@ export type ProjectEntry = {
   links?: ProjectLink[];
 };
 
-function personalProject(slug: string, title: string, category: string, text: string, url?: string): ProjectEntry {
+function personalProject(slug: string, title: string, category: string, text: string, url?: string, repo?: string): ProjectEntry {
   return {
     group: "Personal projects", slug, title, category, summary: text, shortSummary: text,
     role: category, stack: [], timeframe: "2026", status: "Done", tags: ["personal"],
     theme: category === "Photography" ? "nature" : "portfolio", motifLabel: title, motifHint: "",
     media: { alt: "", label: title }, notes: [], sections: [],
-    links: url ? [{ label: "Live", href: url }] : [],
+    links: [
+      ...(url ? [{ label: "Live", href: url }] : []),
+      ...(repo ? [{ label: "Repo", href: repo }] : []),
+    ],
   };
 }
 
 export const projects: ProjectEntry[] = [
-  personalProject("moss-and-minutes", "Moss & Minutes", "Focus timer", "I built a focus timer where Pip adds to a miniature town as a session unfolds. Visitors can move the camera to explore the town between sessions.", "https://moss-and-minutes.ezwhallway.workers.dev/"),
-  personalProject("making-atlas", "Making Atlas", "Learning site", "I organized lessons in cooking, drawing, photography, and video into guided learning paths. Learners can save their progress and keep a journal of what they make.", "https://making-atlas.ezraweng21.chatgpt.site"),
-  personalProject("latin-vocab-trainer", "Latin Vocab Trainer", "Study tool", "I built a Latin vocabulary trainer for practicing any range of a 1,000-entry word list. Students can choose a preferred translation without having other valid meanings marked wrong.", "https://ezraweng21.github.io/latin-vocab-trainer/"),
+  personalProject("moss-and-minutes", "Moss & Minutes", "Focus timer", "I built a focus timer where Pip adds to a miniature town as a session unfolds. Visitors can move the camera to explore the town between sessions.", "https://ezraweng21.github.io/moss-and-minutes/", "https://github.com/ezraweng21/moss-and-minutes"),
+  personalProject("making-atlas", "Making Atlas", "Learning site", "I organized lessons in cooking, drawing, photography, and video into guided learning paths. Learners can save their progress and keep a journal of what they make.", "https://ezraweng21.github.io/makingatlas/", "https://github.com/ezraweng21/makingatlas"),
+  personalProject("latin-vocab-trainer", "Latin Vocab Trainer", "Study tool", "I built a Latin vocabulary trainer for practicing any range of a 1,000-entry word list. Students can choose a preferred translation without having other valid meanings marked wrong.", "https://ezraweng21.github.io/latin-vocab-trainer/", "https://github.com/ezraweng21/latin-vocab-trainer"),
+  personalProject("routine-log", "Routine Log", "Routine tracker", "I built Routine Log to stay consistent with my routines and see what I actually did. I can save reusable checklists and log workouts, meals, sleep, and check-ins in one place.", "https://ezraweng21.github.io/routine-log/", "https://github.com/ezraweng21/routine-log"),
   personalProject("ezwhallway", "EZWHallway", "Messaging app", "I built a web app where friends can sign in and message one another. I added account management and controls for administering the site.", "https://app.ezwhallway.workers.dev/"),
   personalProject("wild-neighbors", "Wild Neighbors", "Photography", "I selected 48 of my nature photographs and arranged them into five portfolio spreads. I also made an interactive edition where readers can open an individual photograph for a closer look."),
   {
@@ -76,7 +80,8 @@ export const projects: ProjectEntry[] = [
     role: "First author", timeframe: "2026", status: "Done", stack: ["Forecast evaluation", "Longitudinal data analysis"],
     tags: ["research", "public health"], theme: "wastewater", motifLabel: "Forecasts", motifHint: "",
     media: { alt: "WBE-Bench project cover", label: "WBE-Bench" }, notes: [],
-    sections: [{ title: "Paper and presentation", body: "My first-author IEEE BIBM 2026 short paper is published in IEEE Xplore. I was also accepted to present the work at the conference." }],
+    sections: [{ title: "Paper and presentation", body: "My first-author short paper was accepted to IEEE BIBM 2026." }],
+    links: [{ label: "Project repo", href: "https://github.com/ezraweng21/bibm2026-wbe-bench" }],
   },
   {
     group: "Research",
@@ -101,12 +106,13 @@ export const projects: ProjectEntry[] = [
     group: "Research",
     slug: "genelab-spaceflight", title: "Plant Stress Responses During Suborbital Spaceflight", category: "NASA GeneLab for High Schools",
     shortSummary: "Working in a four-person NASA GeneLab team, I analyzed gene-expression data from Arabidopsis plants exposed to suborbital spaceflight. We used those observations to design a follow-up experiment on heat stress.",
-    outcome: "GeneLab selected the team as one of three capstone finalists.",
+    outcome: "Our team was one of three winning teams in the NASA GeneLab capstone.",
     summary: "Using NASA's OSDR-624 dataset, our team examined how Arabidopsis responded to suborbital spaceflight. We used the data to develop a hypothesis about heat stress and propose a follow-up experiment.",
     role: "Student researcher on a four-person team", timeframe: "2026", status: "Ongoing", stack: ["RNA-seq analysis", "Experimental design"],
     tags: ["research", "biology"], theme: "nature", motifLabel: "Space biology", motifHint: "",
     media: { alt: "GeneLab capstone project cover", label: "GeneLab" }, notes: [],
-    sections: [{ title: "Capstone and conference", body: "We were one of the top three GeneLab capstone finalist teams. ASGSR 2026 accepted our poster and abstract, and I'm scheduled to present the poster with full travel funding." }],
+    sections: [{ title: "Capstone and conference", body: "I co-presented our poster at ASGSR 2026 on December 5 with NASA-funded travel." }],
+    links: [{ label: "Code and poster", href: "https://github.com/ezraweng21/gl4hs-osd624-arabi-dope-sis" }],
   },
   {
     group: "Research",
@@ -152,7 +158,6 @@ export const projects: ProjectEntry[] = [
           "Observed shifts in dominant genotypes, recurring temporal patterns, and site-specific strain differences suggest that wastewater data can capture early signals of replacement dynamics and localized transmission. The results support integrating genomic wastewater surveillance into public health monitoring systems.",
       },
     ],
-    links: [{ label: "Repo", href: "https://github.com/ezraweng21/TEPHI" }],
   },
   {
     group: "Software & community",
@@ -257,7 +262,6 @@ export const projects: ProjectEntry[] = [
       },
     ],
     links: [
-      { label: "Repo", href: "https://github.com/ezraweng21/ezraweng21.github.io" },
       { label: "Live", href: "https://ezraweng21.vercel.app/" },
     ],
   },
